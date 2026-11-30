@@ -18,12 +18,11 @@ The principles every testing rule serves. The tools and patterns in the rules ar
 
 ### Frontend testing
 
-These rules assume Vitest browser mode (Playwright, headless Chromium), MSW for the network, and `vitest-browser-react` to render React.
+These rules assume Vitest browser mode (Playwright, headless Chromium), MSW for the network, and `vitest-browser-react` to render React. [`examples/react-spa`](../examples/react-spa/README.md) applies all of them in a working app, and its README covers setting up a new one.
 
-**Setup** (`testing-setup-`): correct packages, config and infrastructure before writing any tests.
+**Setup** (`testing-setup-`): one config for every kind of test.
 
-- [Set Up Test Infrastructure](testing-setup-infrastructure.md)
-- [Separate Unit and Browser Projects in Vitest Config](testing-setup-dual-projects.md)
+- [Use Vitest Projects, Not Several Config Files](testing-setup-vitest-projects.md)
 
 **Network** (`testing-msw-`): mock at the network; every request a test makes is one it declared.
 
@@ -45,7 +44,6 @@ These rules assume Vitest browser mode (Playwright, headless Chromium), MSW for 
 
 **Organisation** (`testing-org-`): tests as living documentation.
 
-- [Render Inline in Each Test](testing-org-render-inline.md)
 - [Name Tests by Observable Behavior](testing-org-behavior-names.md)
 - [Use Factory Functions with Overridable Defaults](testing-org-factory-functions.md)
 - [Make Test Data Obviously Synthetic](testing-org-obviously-synthetic-data.md)

@@ -15,8 +15,4 @@ tags: tag1, tag2
 // Bad code example here
 ```
 
-**Correct (description of what's right):**
-
-```typescript
-// Good code example here
-```
+**Correct:** link to the file in `examples/` that applies it, and name the function or test. Use an inline snippet only when no example applies the rule yet.

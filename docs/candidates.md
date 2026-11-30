@@ -12,7 +12,7 @@ How recent each repo's code is, roughly: milk-and-wine, agent-graph, product-vis
 
 These need a decision before the related candidates or existing standards can settle.
 
-1. **Fixtures for backend tests vs render inline.** milk-and-wine (newest) builds the app, fakes and database through Vitest `test.extend` fixtures, enforced by lint. local-agents exposes a `mount()` from a fixture that the test calls after registering handlers. Both clash with `testing-org-render-inline`. Recommendation: keep render-inline for UI, and add a separate rule that fixtures may provide dependencies but the test triggers rendering or app start.
+1. **Fixtures for backend tests vs render inline.** milk-and-wine (newest) builds the app, fakes and database through Vitest `test.extend` fixtures, enforced by lint. local-agents exposes a `mount()` from a fixture that the test calls after registering handlers. `testing-org-render-inline` was dropped (November 2026); `examples/react-spa` renders inline without a rule. Still open for backends: whether fixtures may start the app.
 2. **Where env is parsed.** Decided: parse in each entry point and pass config down. `env-validate-at-startup` now says so.
 3. **A per-upstream "happy path" baseline in MSW.** managed-agents-poc registers a `happyPath()` per upstream in each test, then overrides one endpoint. Close to, but not quite, "no default handlers".
 4. **Comments.** agent-graph and product-vision-videos ban inline comments; milk-and-wine caps them at two lines. Pick one.
@@ -247,7 +247,7 @@ These need a decision before the related candidates or existing standards can se
 
 **How:** e.g. unit / boundary (or adapter-integration) / service. Only the boundary level asserts wire formats. Keep a fast tier that needs no infrastructure.
 
-**Seen in:** milk-and-wine, agent-graph, local-agents, meridian, Jobby (Go fast vs container tier), auto-vote-craft. Extends `testing-setup-dual-projects` for backends.
+**Seen in:** milk-and-wine, agent-graph, local-agents, meridian, Jobby (Go fast vs container tier), auto-vote-craft. Extends `testing-setup-vitest-projects` for backends.
 
 ### If a test needs module mocks, real waits or global state, change the code
 
